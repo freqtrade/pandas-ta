@@ -55,7 +55,7 @@ def psar(high, low, close=None, af0=None, af=None, max_af=None, offset=None, **k
                 ep = low_
                 af = min(af + af0, max_af)
 
-            _sar = max(high.iloc[row - 1], high.iloc[row - 2], _sar)
+            _sar = max(high.iloc[row - 1], high.iloc[max(row - 2, 0)], _sar)
         else:
             _sar = sar + af * (ep - sar)
             reverse = low_ < _sar
@@ -64,7 +64,7 @@ def psar(high, low, close=None, af0=None, af=None, max_af=None, offset=None, **k
                 ep = high_
                 af = min(af + af0, max_af)
 
-            _sar = min(low.iloc[row - 1], low.iloc[row - 2], _sar)
+            _sar = min(low.iloc[row - 1], low.iloc[max(row - 2, 0)], _sar)
 
         if reverse:
             _sar = ep
